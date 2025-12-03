@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Plus, MagnifyingGlass } from '@phosphor-icons/react'
 import { Separator } from '@/components/ui/separator'
-import { toast } from 'sonner'
+import { toast, Toaster } from 'sonner'
 
 function App() {
   const [notes, setNotes] = useKV<Note[]>('notes', [])
@@ -68,6 +68,7 @@ function App() {
 
   return (
     <div className="h-screen flex flex-col bg-background">
+      <Toaster position="top-right" />
       <header className="border-b border-border bg-card">
         <div className="px-6 py-4 flex items-center justify-between">
           <h1 className="text-2xl font-semibold tracking-tight">NoteMark</h1>
